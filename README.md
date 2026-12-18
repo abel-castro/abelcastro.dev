@@ -18,7 +18,7 @@ See the documentation here: https://abelcastro.dev/api/docs/ (swagger-ui) or htt
 
 A graphql api that also provides blog and sports-dashboard data is also available. See `/grapqhl` for more details.
 
-## Export published posts to Astro
+## Export published posts as Markdown
 
 After deploying the command, run this from the project directory on the VPS.
 It writes one Markdown file directly on the host.
@@ -27,24 +27,9 @@ It writes one Markdown file directly on the host.
 docker compose -f docker-compose.prod.yml exec -T django python manage.py export_posts > posts.md
 ```
 
-Each post starts with `<!-- post: slug -->`, followed by Astro frontmatter
+Each post starts with `<!-- post: slug -->`, followed by YAML frontmatter
 and the original Markdown. Empty descriptions fall back to the title.
-Media links are preserved. Copy any locally hosted media separately.
-
-Download `posts.md` to the root of [the Astro project](https://github.com/abel-castro/abelcastro.dev-astro).
-Astro expects one file per post. Run this once to split the export without
-overwriting existing Markdown files, then check the build.
-
-```sh
-node --input-type=module <<'JS'
-import { readFileSync, writeFileSync } from 'node:fs';
-const posts = readFileSync('posts.md', 'utf8').split(/(?:^|\n\n)<!-- post: ([\w-]+) -->\n(?=---\n)/);
-for (let i = 1; i < posts.length; i += 2) {
-    writeFileSync(`src/content/blog/${posts[i]}.md`, posts[i + 1], { flag: 'wx' });
-}
-JS
-pnpm build
-```
+The export preserves media links and excludes media files.
 
 ## Development
 
