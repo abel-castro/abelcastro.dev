@@ -18,6 +18,19 @@ See the documentation here: https://abelcastro.dev/api/docs/ (swagger-ui) or htt
 
 A graphql api that also provides blog and sports-dashboard data is also available. See `/grapqhl` for more details.
 
+## Export published posts as Markdown
+
+After deploying the command, run this from the project directory on the VPS.
+It writes one Markdown file directly on the host.
+
+```sh
+docker compose -f docker-compose.prod.yml exec -T django python manage.py export_posts > posts.md
+```
+
+Each post starts with `<!-- post: slug -->`, followed by YAML frontmatter
+and the original Markdown. Empty descriptions fall back to the title.
+The export preserves media links and excludes media files.
+
 ## Development
 
 - Create a .env file from the template env_template_dev with the desired values.
